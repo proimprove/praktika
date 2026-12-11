@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Практика ведения — Иван Гаврилович · PROiMPROVE</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-deep: #1A0E2E;
+            --bg-shell: #21123B;
+            --card-bg: #2C194D;
+            --card-bg-soft: #261543;
+            --card-border: #432874;
+            --cream: #FBF6EA;
+            --text-muted: #CFC3E3;
+            --accent: #F0A830;
+            --accent-deep: #D98A16;
+            --coral: #F26430;
+        }
+        html {
+            scroll-behavior: smooth;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-deep);
+            color: var(--cream);
+            background-image:
+                radial-gradient(circle at 15% 10%, rgba(124, 58, 237, 0.22), transparent 40%),
+                radial-gradient(circle at 85% 80%, rgba(240, 168, 48, 0.12), transparent 45%);
+        }
+        .brand-shell {
+            background-color: var(--bg-shell);
+            border-color: #382161;
+        }
+        .brand-card {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 20px;
+        }
+        .brand-card-soft {
+            background: var(--card-bg-soft);
+            border: 1px solid #392263;
+            border-radius: 16px;
+        }
+        .btn-primary {
+            background: linear-gradient(135deg, #F5B43B 0%, #E08E1B 100%);
+            color: #1A0E2E;
+            font-weight: 800;
+            transition: transform 0.18s ease, box-shadow 0.18s ease, opacity 0.18s ease;
+        }
+        .btn-primary:hover {
+            opacity: 0.96;
+            transform: translateY(-1px);
+            box-shadow: 0 10px 25px -8px rgba(240, 168, 48, 0.45);
+        }
+        .btn-secondary {
+            background: rgba(251, 246, 234, 0.08);
+            border: 1px solid rgba(251, 246, 234, 0.2);
+            color: var(--cream);
+            transition: background 0.18s ease;
+        }
+        .btn-secondary:hover {
+            background: rgba(251, 246, 234, 0.14);
+        }
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex justify-center py-0 sm:py-6 px-0 sm:px-4">
+
+    <!-- Mobile-first Single-Page Container -->
+    <div class="w-full max-w-[460px] brand-shell min-h-screen sm:rounded-3xl border-0 sm:border shadow-2xl shadow-black/50 overflow-hidden flex flex-col relative">
+
+        <!-- Sticky Header -->
+        <header class="sticky top-0 z-40 bg-[#21123B]/90 backdrop-blur-md border-b border-[#382161] px-4 py-3 flex items-center justify-between">
+            <div class="flex items-center gap-2">
+                <span class="inline-block w-2 h-2 rounded-full bg-[#F0A830]"></span>
+                <span class="text-xs font-extrabold tracking-wider text-[#FBF6EA] uppercase">PROiMPROVE</span>
+            </div>
+            <a href="#anketa" class="px-3 py-1.5 rounded-full bg-[#F0A830]/15 border border-[#F0A830]/40 text-[#F5B43B] hover:bg-[#F0A830]/25 text-[11px] font-bold tracking-wide transition">
+                Предзапись →
+            </a>
+        </header>
+
+        <main class="p-5 space-y-6 flex-1">
+
+            <!-- BLOCK 1: HERO / OFFER -->
+            <section class="brand-card overflow-hidden">
+                <div class="relative h-52 w-full overflow-hidden">
+                    <img src="ved.jpg"
+                         data-asset="ved.jpg"
+                         alt="Иван Гаврилович — Практика ведения"
+                         class="w-full h-full object-cover object-center">
+                    <div class="absolute inset-0 bg-gradient-to-t from-[#2C194D] via-[#2C194D]/45 to-transparent"></div>
+                    <div class="absolute bottom-3 left-4 right-4 flex flex-wrap gap-1.5">
+                        <span data-bind="startBadge" class="text-[10px] font-extrabold uppercase tracking-wider bg-[#F0A830] text-[#1A0E2E] px-2.5 py-1 rounded-full">
+                            Февраль 2027
+                        </span>
+                        <span data-bind="sessionsBadge" class="text-[10px] font-bold uppercase tracking-wider bg-[#1A0E2E]/80 text-[#FBF6EA] px-2.5 py-1 rounded-full border border-[#432874]">
+                            5 онлайн-встреч
+                        </span>
+                        <span class="text-[10px] font-bold uppercase tracking-wider bg-[#1A0E2E]/80 text-[#F5B43B] px-2.5 py-1 rounded-full border border-[#432874]">
+                            Предзапись
+                        </span>
+                    </div>
+                </div>
+
+                <div class="p-5 space-y-4">
+                    <div class="space-y-1.5">
+                        <h1 class="text-3xl font-black text-[#FBF6EA] tracking-tight leading-none">ПРАКТИКА ВЕДЕНИЯ</h1>
+                        <p class="text-xs font-bold text-[#F0A830] uppercase tracking-wider">
+                            Импровизация с гостями и залом для ведущих мероприятий
+                        </p>
+                    </div>
+
+                    <p class="text-sm text-[#E7DEF5] leading-relaxed">
+                        Пять живых занятий в Zoom, на которых мы разбираем, как из обычного ответа гостя рождается живой разговор, шутка и общая игра с залом — без заготовок и суеты.
+                    </p>
+
+                    <div class="space-y-2 pt-1">
+                        <button onclick="openAnketa()" class="w-full py-3.5 px-4 rounded-xl btn-primary text-xs uppercase tracking-wider cursor-pointer">
+                            ЗАПОЛНИТЬ АНКЕТУ ПРЕДЗАПИСИ →
+                        </button>
+                        <p class="text-[11px] text-center text-[#BFB1D9]">
+                            <span data-bind="cohortText">6-й поток · старт в феврале 2027</span> · <span data-bind="scheduleTime">10:00–13:00 МСК</span>
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- BLOCK 2: RECOGNITION / PAIN POINTS -->
+            <section class="brand-card p-5 space-y-3.5">
+                <h2 class="text-sm font-extrabold text-[#F0A830] uppercase tracking-wide leading-snug">
+                    ВЕСТИ ПО СЦЕНАРИЮ ТЫ УЖЕ УМЕЕШЬ. СЛОЖНОСТИ НАЧИНАЮТСЯ, КОГДА ГОВОРЯТ НЕ ПО НЕМУ
+                </h2>
+                <p class="text-xs text-[#E7DEF5] leading-relaxed">
+                    Бывает, на мероприятии всё летит само: реплики приходят вовремя, зал подхватывает, диалог складывается. А бывает — упираешься в стену:
+                </p>
+                <ul class="space-y-2.5 text-xs text-[#E7DEF5] leading-relaxed">
+                    <li class="p-3 rounded-xl bg-[#21123B]/80 border border-[#3B2264]">
+                        <span class="font-bold text-[#FBF6EA] block mb-0.5">Ты задал вопрос — и через две секунды тишины тебе уже неловко.</span>
+                        <span class="text-[#CFC3E3]">Гость ещё только вспоминает, что ответить, а ты уже подсказываешь варианты: «Ну, церемония? Первый танец? Торт?». Потом сам же думаешь: «Что-то скучный гость попался».</span>
+                    </li>
+                    <li class="p-3 rounded-xl bg-[#21123B]/80 border border-[#3B2264]">
+                        <span class="font-bold text-[#FBF6EA] block mb-0.5">Пока гость отвечает, ты его не слушаешь — ты судорожно придумываешь следующий вопрос.</span>
+                        <span class="text-[#CFC3E3]">Вроде всё бодро, без пауз, только разговора не получается — идёт обычное анкетирование.</span>
+                    </li>
+                    <li class="p-3 rounded-xl bg-[#21123B]/80 border border-[#3B2264]">
+                        <span class="font-bold text-[#FBF6EA] block mb-0.5">Гость отвечает односложно или кидает неожиданную фразу.</span>
+                        <span class="text-[#CFC3E3]">Не «да/нет» как хотелось, а что-то вбок — и непонятно, то ли обойти это, то ли отшутиться, то ли как-то выкрутиться.</span>
+                    </li>
+                    <li class="p-3 rounded-xl bg-[#21123B]/80 border border-[#3B2264]">
+                        <span class="font-bold text-[#FBF6EA] block mb-0.5">Ты пошутил, а гость ответил так, что потерялся уже ты.</span>
+                        <span class="text-[#CFC3E3]">Или зал посмеялся, но остался привкус, что проехался по человеку.</span>
+                    </li>
+                </ul>
+                <p class="text-xs text-[#FBF6EA] font-medium leading-relaxed pt-1">
+                    На «Практике ведения» мы не учим новым конкурсам и не раздаём базу дежурных шуток. Мы тренируем умение <span class="text-[#F5B43B] font-bold">слышать, что уже сказал гость, и строить следующий шаг прямо из его слов</span>.
+                </p>
+            </section>
+
+            <!-- BLOCK 3: CORE LOGIC -->
+            <section class="brand-card p-5 space-y-3.5 border-[#F0A830]/35">
+                <h2 class="text-sm font-extrabold text-[#FBF6EA] uppercase tracking-wide leading-snug">
+                    СЛЕДУЮЩИЙ ВОПРОС И ШУТКА УЖЕ ЕСТЬ В ОТВЕТЕ ГОСТЯ
+                </h2>
+                <p class="text-xs text-[#CFC3E3] leading-relaxed">
+                    Вместо того чтобы придумывать остроумную реплику у себя в голове, мы шаг за шагом разбираем, как работает живой диалог:
+                </p>
+                <div class="space-y-1.5 text-xs font-semibold text-[#FBF6EA]">
+                    <div class="p-2.5 rounded-xl bg-[#21123B] border border-[#3D2469] text-center">1. Дать гостю договорить</div>
+                    <div class="text-center text-[#F0A830] text-xs">↓</div>
+                    <div class="p-2.5 rounded-xl bg-[#21123B] border border-[#3D2469] text-center">2. Зацепиться за живую деталь в ответе</div>
+                    <div class="text-center text-[#F0A830] text-xs">↓</div>
+                    <div class="p-2.5 rounded-xl bg-[#21123B] border border-[#3D2469] text-center">3. Нащупать, что в его истории необычного</div>
+                    <div class="text-center text-[#F0A830] text-xs">↓</div>
+                    <div class="p-2.5 rounded-xl bg-[#21123B] border border-[#3D2469] text-center">4. Предложить общую игру</div>
+                    <div class="text-center text-[#F0A830] text-xs">↓</div>
+                    <div class="p-2.5 rounded-xl bg-[#F0A830]/15 border border-[#F0A830]/50 text-[#F5B43B] text-center">5. Подключить зал и вовремя выйти</div>
+                </div>
+            </section>
+
+            <!-- BLOCK 4: 5 SESSIONS PROGRAM -->
+            <section class="brand-card p-5 space-y-4">
+                <div>
+                    <span class="text-[10px] font-bold uppercase tracking-wider text-[#F0A830]">Программа</span>
+                    <h2 class="text-base font-black text-[#FBF6EA] uppercase tracking-wide mt-0.5">
+                        5 ОНЛАЙН-ЗАНЯТИЙ ПО 3 ЧАСА
+                    </h2>
+                </div>
+
+                <div class="space-y-2.5">
+                    <div class="brand-card-soft p-3.5 space-y-1">
+                        <span class="text-[10px] font-extrabold text-[#F0A830] uppercase tracking-wider">Занятие 1</span>
+                        <h3 class="text-xs font-bold text-[#FBF6EA]">Перестать перебивать себя и услышать человека</h3>
+                        <p class="text-[11px] text-[#CFC3E3] leading-relaxed">
+                            Разбираемся, куда пропадает внимание, когда ты пытаешься придумать «интересный» вопрос. Учимся выдерживать паузу, не подсказывать гостю ответы и слышать за простыми словами факты, отношение и то, что человеку на самом деле важно.
+                        </p>
+                    </div>
+
+                    <div class="brand-card-soft p-3.5 space-y-1">
+                        <span class="text-[10px] font-extrabold text-[#F0A830] uppercase tracking-wider">Занятие 2</span>
+                        <h3 class="text-xs font-bold text-[#FBF6EA]">Вытащить историю из короткого ответа</h3>
+                        <p class="text-[11px] text-[#CFC3E3] leading-relaxed">
+                            Что делать, когда гость отвечает «нормально» или одной фразой. Работаем с точным повтором слова и выбором зацепок в ответе, чтобы разговор развивался сам, без списка вопросов из блокнота. И учимся видеть, что человек реально сказал, а что ты уже додумал за него.
+                        </p>
+                    </div>
+
+                    <div class="brand-card-soft p-3.5 space-y-1">
+                        <span class="text-[10px] font-extrabold text-[#F0A830] uppercase tracking-wider">Занятие 3</span>
+                        <h3 class="text-xs font-bold text-[#FBF6EA]">Заметить то, мимо чего обычно проходят</h3>
+                        <p class="text-[11px] text-[#CFC3E3] leading-relaxed">
+                            Именно из мелочей в речи гостя рождается юмор. Учимся ловить несовпадения в обычной истории и возвращать их человеку без подкола и оценок — так, чтобы он не закрылся, а сам подтвердил и продолжил.
+                        </p>
+                    </div>
+
+                    <div class="brand-card-soft p-3.5 space-y-1">
+                        <span class="text-[10px] font-extrabold text-[#F0A830] uppercase tracking-wider">Занятие 4</span>
+                        <h3 class="text-xs font-bold text-[#FBF6EA]">Превратить зацепку в игру, а не в одну шутку</h3>
+                        <p class="text-[11px] text-[#CFC3E3] leading-relaxed">
+                            Почему одна удачная реплика быстро заканчивается и снова наступает ступор. Учимся видеть за ситуацией общую игровую логику, из которой можно сделать сразу несколько ходов, а не выжимать из себя следующий каламбур.
+                        </p>
+                    </div>
+
+                    <div class="brand-card-soft p-3.5 space-y-1 border-[#F0A830]/40">
+                        <span class="text-[10px] font-extrabold text-[#F0A830] uppercase tracking-wider">Занятие 5</span>
+                        <h3 class="text-xs font-bold text-[#FBF6EA]">Играть вместе с гостем и держать зал</h3>
+                        <p class="text-[11px] text-[#CFC3E3] leading-relaxed">
+                            Как не превратить диалог в сольное выступление ведущего. Учимся подхватывать идеи самого гостя, переводить диалог один-на-один на весь зал, спокойно бросать шутку, если она не зашла, и собирать всё в живом разговоре.
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- BLOCK 5: HOW PRACTICE WORKS -->
+            <section class="brand-card overflow-hidden">
+                <div class="relative h-36 w-full overflow-hidden">
+                    <img src="tre.jpg"
+                         data-asset="tre.jpg"
+                         alt="Практика в группах"
+                         class="w-full h-full object-cover object-center">
+                    <div class="absolute inset-0 bg-gradient-to-t from-[#2C194D] via-[#2C194D]/40 to-transparent"></div>
+                </div>
+                <div class="p-5 space-y-3 -mt-4 relative z-10">
+                    <h2 class="text-sm font-extrabold text-[#F0A830] uppercase tracking-wide">
+                        ТРЕНИРОВКА ГОЛОСОМ В МАЛЫХ ГРУППАХ, А НЕ ЛЕКЦИЯ
+                    </h2>
+                    <ul class="space-y-2.5 text-xs text-[#E7DEF5] leading-relaxed">
+                        <li class="flex items-start gap-2">
+                            <span class="text-[#F0A830] font-bold">•</span>
+                            <span><strong class="text-[#FBF6EA]">Короткий разбор в общем зале:</strong> смотрим, как приём работает на реальном диалоге, без долгих объяснений.</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <span class="text-[#F0A830] font-bold">•</span>
+                            <span><strong class="text-[#FBF6EA]">Практика в тройках в комнатах Zoom:</strong> каждый пробует себя в роли ведущего, гостя и наблюдателя — отсидеться с выключенной камерой не получится.</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <span class="text-[#F0A830] font-bold">•</span>
+                            <span><strong class="text-[#FBF6EA]">Помощь кураторов в комнатах:</strong> даже в группе на 12–20 человек в каждой комнате с вами работает опытный выпускник прошлых потоков — следит за временем, возвращает точные фразы и помогает не скатываться в привычные штампы.</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <span class="text-[#F0A830] font-bold">•</span>
+                            <span><strong class="text-[#FBF6EA]">Практика между встречами:</strong> простые задания на реальные разговоры и ближайшие мероприятия.</span>
+                        </li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- BLOCK 6: CASES & REVIEWS SCREENSHOTS -->
+            <section class="brand-card p-5 space-y-4">
+                <div class="flex items-start justify-between gap-2">
+                    <div>
+                        <h2 class="text-sm font-extrabold text-[#F0A830] uppercase tracking-wide">
+                            КАК ЭТО ПЕРЕНОСИТСЯ НА МЕРОПРИЯТИЯ
+                        </h2>
+                        <p class="text-[11px] text-[#CFC3E3] mt-0.5">
+                            Скриншоты переписок и отчётов ребят с первых пяти потоков (листай и нажимай, чтобы приблизить)
+                        </p>
+                    </div>
+                    <span class="text-[10px] font-bold bg-[#21123B] text-[#F5B43B] px-2.5 py-1 rounded-full border border-[#432874] flex-shrink-0">
+                        5 потоков
+                    </span>
+                </div>
+
+                <!-- Swipeable Gallery (configured in SITE_CONFIG.reviewScreenshots) -->
+                <div id="reviews-carousel" class="flex gap-3 overflow-x-auto snap-x snap-mandatory pb-1 no-scrollbar">
+                    <!-- Rendered dynamically -->
+                </div>
+
+                <p class="text-[11px] text-[#CFC3E3] leading-relaxed pt-2 border-t border-[#3B2264]">
+                    За 2026 год курс прошли 5 групп. Чаще всего ребята пишут после 1–2 занятий: перестали бояться тишины на велкоме и в блоках, выкинули часть заготовок, а гости сами начали дорассказывать истории и подкидывать шутки.
+                </p>
+            </section>
+
+            <!-- BLOCK 7: AUTHOR -->
+            <section class="brand-card p-5 space-y-4">
+                <div class="flex items-center gap-3.5">
+                    <div class="w-16 h-16 rounded-2xl overflow-hidden flex-shrink-0 border-2 border-[#F0A830]/60">
+                        <img src="iv.jpg"
+                             data-asset="iv.jpg"
+                             alt="Иван Гаврилович"
+                             class="w-full h-full object-cover object-top">
+                    </div>
+                    <div>
+                        <span class="text-[10px] font-bold uppercase tracking-wider text-[#F0A830]">Кто ведёт</span>
+                        <h2 class="text-base font-black text-[#FBF6EA] tracking-tight">ИВАН ГАВРИЛОВИЧ</h2>
+                    </div>
+                </div>
+
+                <ul class="text-xs text-[#E7DEF5] space-y-1.5">
+                    <li class="flex items-start"><span class="text-[#F0A830] mr-2">—</span> основатель академии импровизации PROiMPROVE</li>
+                    <li class="flex items-start"><span class="text-[#F0A830] mr-2">—</span> тренер и методолог</li>
+                    <li class="flex items-start"><span class="text-[#F0A830] mr-2">—</span> ведущий групп 20+ лет</li>
+                </ul>
+
+                <blockquote class="p-3.5 rounded-xl bg-[#21123B] border-l-4 border-l-[#F0A830] text-xs text-[#E7DEF5] leading-relaxed">
+                    «Моя задача на этом курсе — не рассказать, какой я остроумный ведущий, а поставить вам внимание и понятную механику диалога. Чтобы в любой непредсказуемой ситуации с гостем у вас была опора на то, что происходит прямо перед вами».
+                </blockquote>
+            </section>
+
+            <!-- BLOCK 8: PRE-REGISTRATION CTA -->
+            <section id="anketa" class="brand-card p-5 space-y-4 border-[#F0A830]/50 bg-gradient-to-b from-[#331D59] to-[#261543]">
+                <div class="text-center space-y-1">
+                    <span class="text-[10px] font-extrabold uppercase tracking-wider text-[#F0A830]">6-й поток · Февраль 2027</span>
+                    <h2 class="text-lg font-black text-[#FBF6EA] uppercase tracking-wide">
+                        ПОПАСТЬ В ФЕВРАЛЬСКИЙ ПОТОК
+                    </h2>
+                    <p class="text-xs text-[#CFC3E3]">
+                        Чтобы попасть в следующую группу, заполни короткую анкету — это займёт пару минут.
+                    </p>
+                </div>
+
+                <div class="space-y-2.5 text-xs text-[#E7DEF5] bg-[#1A0E2E]/60 rounded-xl p-4 border border-[#432874]">
+                    <div class="flex items-start gap-2.5">
+                        <span class="w-5 h-5 rounded-full bg-[#F0A830]/20 text-[#F5B43B] font-bold text-[11px] flex items-center justify-center flex-shrink-0">1</span>
+                        <span>Напишешь, сколько примерно мероприятий провёл и какие ситуации с гостями даются сложнее всего.</span>
+                    </div>
+                    <div class="flex items-start gap-2.5">
+                        <span class="w-5 h-5 rounded-full bg-[#F0A830]/20 text-[#F5B43B] font-bold text-[11px] flex items-center justify-center flex-shrink-0">2</span>
+                        <span>Мы заранее посмотрим запросы группы, чтобы разбирать на занятиях именно живые случаи участников.</span>
+                    </div>
+                    <div class="flex items-start gap-2.5">
+                        <span class="w-5 h-5 rounded-full bg-[#F0A830]/20 text-[#F5B43B] font-bold text-[11px] flex items-center justify-center flex-shrink-0">3</span>
+                        <span>Когда откроем набор на февраль, я пришлю тебе точные даты и условия участия в первую очередь.</span>
+                    </div>
+                </div>
+
+                <div class="space-y-2.5">
+                    <button onclick="openAnketa()" class="w-full py-3.5 px-4 rounded-xl btn-primary text-xs uppercase tracking-wider cursor-pointer">
+                        ЗАПОЛНИТЬ АНКЕТУ ПРЕДЗАПИСИ →
+                    </button>
+                    <a data-link="telegram" href="https://t.me/ivan_gavrilovich" target="_blank" rel="noopener noreferrer" class="block w-full py-3 px-4 rounded-xl btn-secondary text-center text-xs font-semibold">
+                        💬 Написать в Telegram, если есть вопрос
+                    </a>
+                </div>
+            </section>
+
+        </main>
+
+        <!-- Footer -->
+        <footer class="py-4 px-5 border-t border-[#382161] text-center text-[11px] text-[#9E8EC0]">
+            © Иван Гаврилович • Академия импровизации PROiMPROVE
+        </footer>
+
+    </div>
+
+    <!-- Setup Notice Modal (показывается только пока не вставлена ссылка на анкету) -->
+    <div id="setup-modal" class="fixed inset-0 bg-black/80 backdrop-blur-sm hidden items-center justify-center p-4 z-50" onclick="if(event.target===this) closeSetupModal()">
+        <div class="brand-card p-6 max-w-xs w-full text-center space-y-3 border-[#F0A830]/50">
+            <div class="w-11 h-11 bg-[#F0A830]/20 text-[#F5B43B] rounded-full flex items-center justify-center mx-auto text-lg font-bold">!</div>
+            <h4 class="text-sm font-bold text-[#FBF6EA]">Ссылка на анкету ещё не добавлена</h4>
+            <p class="text-xs text-[#CFC3E3] leading-relaxed">
+                Вставьте ссылку на вашу анкету в <code class="text-[#F5B43B]">SITE_CONFIG.anketaUrl</code> внутри файла <code class="text-[#F5B43B]">index.html</code> — после этого кнопка сразу откроет анкету.
+            </p>
+            <button onclick="closeSetupModal()" class="w-full py-2.5 px-4 rounded-lg btn-primary text-xs uppercase cursor-pointer">Понятно</button>
+        </div>
+    </div>
+
+    <!-- Lightbox Modal for Review Screenshots -->
+    <div id="lightbox" class="fixed inset-0 bg-black/90 backdrop-blur-sm hidden items-center justify-center p-4 z-50" onclick="closeLightbox()">
+        <div class="relative max-w-md w-full flex flex-col items-center space-y-3" onclick="event.stopPropagation()">
+            <button onclick="closeLightbox()" class="self-end text-xs font-bold text-[#FBF6EA] bg-[#2C194D] border border-[#432874] px-3 py-1.5 rounded-full cursor-pointer">
+                ✕ Закрыть
+            </button>
+            <img id="lightbox-img" src="" alt="Отзыв участника" class="max-h-[78vh] w-auto rounded-2xl border border-[#432874] shadow-2xl object-contain">
+            <p id="lightbox-caption" class="text-xs text-[#CFC3E3] text-center"></p>
+        </div>
+    </div>
+
+    <script>
+        /* =====================================================================
+           НАСТРОЙКИ САЙТА — РЕДАКТИРОВАТЬ ТОЛЬКО ЭТОТ БЛОК
+           ===================================================================== */
+        const SITE_CONFIG = {
+            startBadge: 'Февраль 2027',
+            sessionsBadge: '5 онлайн-встреч',
+            cohortText: '6-й поток · старт в феврале 2027',
+            scheduleTime: '10:00–13:00 МСК',
+
+            // Базовый URL для картинок: оставьте пустым для локального просмотра и GitHub Pages.
+            // Если вставляете код в Тильду (T123), укажите адрес вашего GitHub Pages со слешем на конце,
+            // например: 'https://ivan-gavrilovich.github.io/praktika/'
+            assetBaseUrl: '',
+
+            // Вставьте сюда ссылку на анкету предзаписи (Google Forms / Яндекс Формы / Tally / бот)
+            anketaUrl: '',
+
+            // Ваш Telegram для вопросов
+            telegramUrl: 'https://t.me/ivan_gavrilovich',
+
+            // Скриншоты отзывов и кейсов (IMG_0568.jpg исключён как обрезанный дубль IMG_0570.jpg)
+            reviewScreenshots: [
+                { src: 'Обратная связь/IMG_0569.jpg', caption: 'Артём Ямбаев · сразу после созвона с парой' },
+                { src: 'Обратная связь/IMG_0570.jpg', caption: 'Анна Волошина · велком и работа с гостями' },
+                { src: 'Обратная связь/IMG_0574.jpg', caption: 'Надежда · эхо и крючки в работе (1/2)' },
+                { src: 'Обратная связь/IMG_0578.jpg', caption: 'Надежда · отзыв заказчика (2/2)' },
+                { src: 'Обратная связь/IMG_0577.jpg', caption: 'Максим · фокус внимания и лёгкость' },
+                { src: 'Обратная связь/IMG_0575.jpg', caption: 'Кристина Акриш · глубина беседы' },
+                { src: 'Обратная связь/IMG_0576.jpg', caption: 'Руслан Романенко · заметки после встречи' },
+                { src: 'Обратная связь/IMG_0571.jpg', caption: 'Максим Борисов · ответы пар после созвона' }
+            ]
+        };
+        /* ===================================================================== */
+
+        function resolveAssetUrl(path) {
+            const base = (SITE_CONFIG.assetBaseUrl || '').trim();
+            const normalizedBase = base ? (base.endsWith('/') ? base : base + '/') : '';
+            return encodeURI(normalizedBase + path);
+        }
+
+        function applyConfig() {
+            document.querySelectorAll('[data-bind]').forEach(el => {
+                const key = el.getAttribute('data-bind');
+                if (SITE_CONFIG[key]) {
+                    el.textContent = SITE_CONFIG[key];
+                }
+            });
+
+            document.querySelectorAll('[data-asset]').forEach(el => {
+                const assetPath = el.getAttribute('data-asset');
+                if (assetPath) {
+                    el.src = resolveAssetUrl(assetPath);
+                }
+            });
+
+            document.querySelectorAll('[data-link="telegram"]').forEach(el => {
+                el.href = SITE_CONFIG.telegramUrl || 'https://t.me/ivan_gavrilovich';
+            });
+        }
+
+        function renderReviews() {
+            const container = document.getElementById('reviews-carousel');
+            if (!container) return;
+
+            const items = SITE_CONFIG.reviewScreenshots;
+            if (items && items.length > 0) {
+                container.innerHTML = items.map(item => {
+                    const imgUrl = resolveAssetUrl(item.src);
+                    return `
+                    <button type="button"
+                            onclick="openLightbox('${imgUrl.replace(/'/g, "\\'")}', '${(item.caption || '').replace(/'/g, "\\'")}')"
+                            class="flex-shrink-0 w-48 snap-start rounded-2xl overflow-hidden border border-[#432874] bg-[#21123B] hover:border-[#F0A830]/70 transition text-left cursor-pointer group">
+                        <div class="h-64 w-full overflow-hidden bg-[#1A0E2E]">
+                            <img src="${imgUrl}" alt="${item.caption || 'Отзыв участника'}" class="w-full h-full object-cover object-top group-hover:scale-105 transition duration-300">
+                        </div>
+                        ${item.caption ? `<div class="p-2.5 text-[11px] font-medium text-[#E7DEF5] truncate">${item.caption}</div>` : ''}
+                    </button>
+                    `;
+                }).join('');
+            } else {
+                const slots = [
+                    { title: 'Скриншот #1', desc: 'Отзыв участника о том, как приём сработал на реальном событии' },
+                    { title: 'Скриншот #2', desc: 'Переписка из чата группы после практики в тройках' },
+                    { title: 'Скриншот #3', desc: 'Обратная связь выпускника о работе с залом' }
+                ];
+                container.innerHTML = slots.map(slot => `
+                    <div class="flex-shrink-0 w-48 h-52 snap-start rounded-2xl border border-dashed border-[#56388C] bg-[#21123B]/60 p-4 flex flex-col justify-between">
+                        <span class="text-[10px] font-extrabold uppercase tracking-wider text-[#F0A830]">${slot.title}</span>
+                        <p class="text-[11px] text-[#CFC3E3] leading-relaxed">${slot.desc}</p>
+                        <span class="text-[10px] text-[#8E7CB0]">Папка: reviews/</span>
+                    </div>
+                `).join('');
+            }
+        }
+
+        function openAnketa() {
+            const url = (SITE_CONFIG.anketaUrl || '').trim();
+            if (url !== '') {
+                window.open(url, '_blank', 'noopener,noreferrer');
+            } else {
+                const modal = document.getElementById('setup-modal');
+                modal.classList.remove('hidden');
+                modal.classList.add('flex');
+            }
+        }
+
+        function closeSetupModal() {
+            const modal = document.getElementById('setup-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function openLightbox(src, caption) {
+            const lb = document.getElementById('lightbox');
+            document.getElementById('lightbox-img').src = src;
+            document.getElementById('lightbox-caption').textContent = caption || '';
+            lb.classList.remove('hidden');
+            lb.classList.add('flex');
+        }
+
+        function closeLightbox() {
+            const lb = document.getElementById('lightbox');
+            lb.classList.add('hidden');
+            lb.classList.remove('flex');
+        }
+
+        applyConfig();
+        renderReviews();
+    </script>
+</body>
+</html>
