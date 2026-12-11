@@ -231,7 +231,7 @@
 
                     <div class="brand-card-soft p-3.5 space-y-1 border-[#F0A830]/40">
                         <span class="text-[10px] font-extrabold text-[#F0A830] uppercase tracking-wider">Занятие 5</span>
-                        <h3 class="text-xs font-bold text-[#FBF6EA]">Играть вместе с гостем и держать внимание зала</h3>
+                        <h3 class="text-xs font-bold text-[#FBF6EA]">Играть вместе с гостем и держать зал</h3>
                         <p class="text-[11px] text-[#CFC3E3] leading-relaxed">
                             Как не превратить диалог в сольное выступление ведущего. Учимся подхватывать идеи самого гостя, переводить диалог один-на-один на весь зал, спокойно бросать шутку, если она не зашла, и собирать всё в живом разговоре.
                         </p>
@@ -250,7 +250,7 @@
                 </div>
                 <div class="p-5 space-y-3 -mt-4 relative z-10">
                     <h2 class="text-sm font-extrabold text-[#F0A830] uppercase tracking-wide">
-                        ТОЛЬКО ПРАКТИКА В МАЛЫХ ГРУППАХ
+                        ТРЕНИРОВКА ГОЛОСОМ В МАЛЫХ ГРУППАХ, А НЕ ЛЕКЦИЯ
                     </h2>
                     <ul class="space-y-2.5 text-xs text-[#E7DEF5] leading-relaxed">
                         <li class="flex items-start gap-2">
@@ -410,12 +410,13 @@
             assetBaseUrl: '',
 
             // Вставьте сюда ссылку на анкету предзаписи (Google Forms / Яндекс Формы / Tally / бот)
-            anketaUrl: '',
+            anketaUrl: 'https://forms.yandex.ru/cloud/6b1bcf9bb9e5caa36050f975/',
 
             // Ваш Telegram для вопросов
             telegramUrl: 'https://t.me/ivan_gavrilovich',
 
             // Скриншоты отзывов и кейсов (IMG_0568.jpg исключён как обрезанный дубль IMG_0570.jpg)
+            // Ищутся сначала в корне (как на GitHub), а локально автоматически подхватываются и из папки «Обратная связь/»
             reviewScreenshots: [
                 { src: 'IMG_0569.jpg', caption: 'Артём Ямбаев · сразу после созвона с парой' },
                 { src: 'IMG_0570.jpg', caption: 'Анна Волошина · велком и работа с гостями' },
@@ -463,12 +464,19 @@
             if (items && items.length > 0) {
                 container.innerHTML = items.map(item => {
                     const imgUrl = resolveAssetUrl(item.src);
+                    const safeCaption = (item.caption || '').replace(/"/g, '&quot;');
+                    const safeFile = item.src.replace(/"/g, '&quot;');
                     return `
                     <button type="button"
-                            onclick="openLightbox('${imgUrl.replace(/'/g, "\\'")}', '${(item.caption || '').replace(/'/g, "\\'")}')"
+                            onclick="openLightboxFromButton(this)"
+                            data-caption="${safeCaption}"
                             class="flex-shrink-0 w-48 snap-start rounded-2xl overflow-hidden border border-[#432874] bg-[#21123B] hover:border-[#F0A830]/70 transition text-left cursor-pointer group">
                         <div class="h-64 w-full overflow-hidden bg-[#1A0E2E]">
-                            <img src="${imgUrl}" alt="${item.caption || 'Отзыв участника'}" class="w-full h-full object-cover object-top group-hover:scale-105 transition duration-300">
+                            <img src="${imgUrl}"
+                                 data-file="${safeFile}"
+                                 onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src=resolveAssetUrl('Обратная связь/'+this.dataset.file);}"
+                                 alt="${safeCaption || 'Отзыв участника'}"
+                                 class="w-full h-full object-cover object-top group-hover:scale-105 transition duration-300">
                         </div>
                         ${item.caption ? `<div class="p-2.5 text-[11px] font-medium text-[#E7DEF5] truncate">${item.caption}</div>` : ''}
                     </button>
@@ -505,6 +513,13 @@
             const modal = document.getElementById('setup-modal');
             modal.classList.add('hidden');
             modal.classList.remove('flex');
+        }
+
+        function openLightboxFromButton(btn) {
+            const img = btn.querySelector('img');
+            const src = img ? img.src : '';
+            const caption = btn.getAttribute('data-caption') || '';
+            openLightbox(src, caption);
         }
 
         function openLightbox(src, caption) {
